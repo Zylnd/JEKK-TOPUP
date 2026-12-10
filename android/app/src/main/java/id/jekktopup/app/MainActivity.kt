@@ -3,6 +3,7 @@ package id.jekktopup.app
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -16,6 +17,8 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -55,6 +58,36 @@ private val catalog = listOf(
     Product("Apple Gift Card", "Voucher", "Apple Gift Card"),
     Product("Garena Shells", "Voucher", "Garena Shells")
 )
+
+
+private fun gameLogo(name: String): Int? = when (name) {
+    "Mobile Legends" -> R.drawable.logo_mobile_legends
+    "Free Fire" -> R.drawable.logo_free_fire
+    "PUBG Mobile" -> R.drawable.logo_pubg_mobile
+    "Call of Duty Mobile" -> R.drawable.logo_codm
+    "Genshin Impact" -> R.drawable.logo_genshin
+    "Honkai: Star Rail" -> R.drawable.logo_honkai_star_rail
+    "Zenless Zone Zero" -> R.drawable.logo_zzz
+    "Wuthering Waves" -> R.drawable.logo_wuthering_waves
+    "Honor of Kings" -> R.drawable.logo_honor_of_kings
+    "Arena of Valor" -> R.drawable.logo_arena_of_valor
+    "Roblox" -> R.drawable.logo_roblox
+    "Clash of Clans" -> R.drawable.logo_clash_of_clans
+    "Clash Royale" -> R.drawable.logo_clash_royale
+    "League of Legends: Wild Rift" -> R.drawable.logo_wild_rift
+    "Brawl Stars" -> R.drawable.logo_brawl_stars
+    "EA SPORTS FC Mobile" -> R.drawable.logo_fc_mobile
+    "eFootball" -> R.drawable.logo_efootball
+    "Blood Strike" -> R.drawable.logo_blood_strike
+    "Arena Breakout" -> R.drawable.logo_arena_breakout
+    "Ragnarok Origin" -> R.drawable.logo_ragnarok_origin
+    "Steam Wallet" -> R.drawable.logo_steam
+    "Valorant Points" -> R.drawable.logo_valorant
+    "PlayStation Store" -> R.drawable.logo_playstation
+    "Google Play" -> R.drawable.logo_google_play
+    "Apple Gift Card" -> R.drawable.logo_apple
+    else -> null
+}
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -153,8 +186,27 @@ fun JekkApp() {
                             modifier = Modifier.fillMaxWidth().padding(vertical = 5.dp).clickable { selected = product }
                         ) {
                             Row(Modifier.padding(14.dp), verticalAlignment = Alignment.CenterVertically) {
-                                Surface(color = Color(0xFF292044), shape = RoundedCornerShape(12.dp)) {
-                                    Icon(Icons.Default.SportsEsports, null, tint = Purple, modifier = Modifier.padding(13.dp))
+                                Surface(
+                                    color = Color(0xFF292044),
+                                    shape = RoundedCornerShape(12.dp),
+                                    modifier = Modifier.size(58.dp)
+                                ) {
+                                    val logo = gameLogo(product.name)
+                                    if (logo != null) {
+                                        Image(
+                                            painter = painterResource(logo),
+                                            contentDescription = product.name,
+                                            contentScale = ContentScale.Fit,
+                                            modifier = Modifier.fillMaxSize().padding(5.dp)
+                                        )
+                                    } else {
+                                        Icon(
+                                            Icons.Default.CardGiftcard,
+                                            contentDescription = product.name,
+                                            tint = Purple,
+                                            modifier = Modifier.padding(16.dp)
+                                        )
+                                    }
                                 }
                                 Column(Modifier.weight(1f).padding(start = 12.dp)) {
                                     Text(product.name, fontWeight = FontWeight.SemiBold)
@@ -185,7 +237,20 @@ fun JekkApp() {
         selected?.let { p ->
             AlertDialog(
                 onDismissRequest = { selected = null },
-                title = { Text(p.name) },
+                title = {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        val logo = gameLogo(p.name)
+                        if (logo != null) {
+                            Image(
+                                painter = painterResource(logo),
+                                contentDescription = p.name,
+                                contentScale = ContentScale.Fit,
+                                modifier = Modifier.size(48.dp).padding(end = 8.dp)
+                            )
+                        }
+                        Text(p.name)
+                    }
+                },
                 text = {
                     Column {
                         Text(p.description, color = Muted)
