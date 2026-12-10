@@ -1,9 +1,10 @@
+
 name: Build JEKK TOPUP APK
 
 on:
   workflow_dispatch:
   push:
-    branches: [ main ]
+    branches: [main]
 
 jobs:
   build:
@@ -24,9 +25,9 @@ jobs:
           gradle-version: '8.9'
 
       - name: Set up Android SDK
-  uses: android-actions/setup-android@v3
-  with:
-    packages: 'platform-tools platforms;android-35 build-tools;35.0.0'
+        uses: android-actions/setup-android@v4
+        with:
+          packages: 'platform-tools'
 
       - name: Install Android SDK packages
         run: sdkmanager "platforms;android-35" "build-tools;35.0.0"
@@ -40,3 +41,4 @@ jobs:
           name: JEKK-TOPUP-debug-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
+          
